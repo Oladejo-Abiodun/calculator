@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let number = "";
+      let justCalculated = false;
+
+      function press(value) {
+        if (justCalculated) {
+          if (!isNaN(value)) {
+            number = "";
+            justCalculated = false;
+          } else {
+            justCalculated = false;
+          }
+        }
+
+        number += value;
+        document.getElementById("screen").value = number;
+      }
+
+      function calculate() {
+        let result = eval(number);
+        document.getElementById("screen").value = result;
+        number = "" + result;
+        justCalculated = true;
+      }
+
+      function clearScreen() {
+        number = "";
+
+        document.getElementById("screen").value = "";
+        justCalculated = false;
+      }
+    </script>
+    <div>
+      <div class="border rounded-4xl bg-[#5855BD] mx-auto mt-4 max-w-md w-full">
+        <p class="text-white text-center py-6">Calculator</p>
+        <div class="p-4">
+          <input
+            type="text"
+            class="border rounded-lg bg-gray-500 w-full p-4 placeholder-white"
+            placeholder="0"
+            id="screen"
+            readonly
+          />
+
+          <div class="grid grid-cols-4 gap-4 pt-4">
+            <button
+              onclick="clearScreen('AC')"
+              class="text-white border rounded-lg bg-black"
+            >
+              AC
+            </button>
+            <button
+              onclick="press('CE')"
+              class="text-white border rounded-lg bg-black"
+            >
+              CE
+            </button>
+            <button
+              onclick="press('%')"
+              class="text-white border rounded-lg bg-black"
+            >
+              %
+            </button>
+            <button
+              onclick="press('/')"
+              class="text-white border rounded-lg bg-black"
+            >
+              /
+            </button>
+            <button
+              onclick="press('7')"
+              class="text-white border rounded-lg bg-black"
+            >
+              7
+            </button>
+            <button
+              onclick="press('8')"
+              class="text-white border rounded-lg bg-black"
+            >
+              8
+            </button>
+            <button
+              onclick="press('9')"
+              class="text-white border rounded-lg bg-black"
+            >
+              9
+            </button>
+            <button
+              onclick="press('*')"
+              class="text-white border rounded-lg bg-black"
+            >
+              *
+            </button>
+            <button
+              onclick="press('4')"
+              class="text-white border rounded-lg bg-black"
+            >
+              4
+            </button>
+            <button
+              onclick="press('5')"
+              class="text-white border rounded-lg bg-black"
+            >
+              5
+            </button>
+            <button
+              onclick="press('6')"
+              class="text-white border rounded-lg bg-black"
+            >
+              6
+            </button>
+            <button
+              onclick="press('-')"
+              class="text-white border rounded-lg bg-black"
+            >
+              -
+            </button>
+            <button
+              onclick="press('1')"
+              class="text-white border rounded-lg bg-black"
+            >
+              1
+            </button>
+            <button
+              onclick="press('2')"
+              class="text-white border rounded-lg bg-black"
+            >
+              2
+            </button>
+            <button
+              onclick="press('3')"
+              class="text-white border rounded-lg bg-black"
+            >
+              3
+            </button>
+            <button
+              onclick="press('+')"
+              class="text-white border rounded-lg bg-black"
+            >
+              +
+            </button>
+
+            <button
+              onclick="press('0')"
+              class="text-white border rounded-lg bg-black col-span-2"
+            >
+              0
+            </button>
+            <button
+              onclick="press('.')"
+              class="text-white border rounded-lg bg-black"
+            >
+              .
+            </button>
+            <button
+              onclick="calculate('=')"
+              class="text-white border rounded-lg bg-black"
+            >
+              =
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
